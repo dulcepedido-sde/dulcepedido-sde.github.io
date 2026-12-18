@@ -1,0 +1,2179 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DULCE PEDIDO · Pastelería Casera en Santiago del Estero</title>
+  <link rel="icon" type="image/jpeg" href="fotos/logo.jpg" />
+  <meta name="description" content="Pastelería 100% casera en Santiago del Estero. Cookies NY, brownies húmedos, Brownie entero, Torta Marquise, Pasta Frola, budines caseros, Lemon Pie y Tiramisú sellado. Envío gratis desde $15.000." />
+
+  <!-- Google Fonts: Cormorant Garamond (Editorial estilo Cakery) + Plus Jakarta Sans (UI limpia estilo Quma) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Design Tokens en Tailwind -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              DEFAULT: '#1B263B',
+              light: '#293956',
+              dark: '#111927'
+            },
+            cream: {
+              DEFAULT: '#F4EFEA',
+              dark: '#EAE2D9',
+              light: '#FAF8F5'
+            },
+            cocoa: {
+              DEFAULT: '#8B6F56',
+              light: '#A88B72',
+              dark: '#6D543F'
+            },
+            whatsapp: {
+              DEFAULT: '#25D366',
+              dark: '#1EBE5A'
+            }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            soft: '0 10px 30px -10px rgba(27, 38, 59, 0.08)',
+            card: '0 4px 20px -4px rgba(27, 38, 59, 0.06)'
+          }
+        }
+      }
+    };
+  </script>
+</head>
+
+<body class="bg-white text-navy font-sans antialiased overflow-x-hidden selection:bg-cream selection:text-navy">
+
+  <!-- ===================================================================== -->
+  <!-- 1. ANNOUNCEMENT BAR SUPERIOR (Estilo Quma)                            -->
+  <!-- ===================================================================== -->
+  <div class="bg-navy text-white text-[11px] sm:text-xs font-medium tracking-[0.1em] uppercase py-2.5 px-4 text-center">
+    <p id="announcementText" class="max-w-6xl mx-auto leading-relaxed">
+      🐾 Pastelería 100% casera en Santiago del Estero · Envío $1.500 · ¡ENVÍO GRATIS en compras desde $15.000!
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. STICKY NAVBAR TRASLÚCIDA (Estilo Dulce Elena)                      -->
+  <!-- ===================================================================== -->
+  <header id="mainHeader" class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-navy/10 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- Menú Hamburguesa Móvil + Logo -->
+        <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+          <button
+            id="mobileMenuBtn"
+            type="button"
+            aria-label="Abrir menú de navegación"
+            class="lg:hidden p-2 rounded-xl border border-navy/15 text-navy hover:bg-cream transition-colors shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+
+          <a href="#inicio" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+            <div class="relative w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden border border-cocoa/30 bg-cream shrink-0 shadow-xs flex items-center justify-center">
+              <img
+                src="fotos/logo.jpg"
+                alt="Logo Dulce Pedido"
+                data-fallback="logo"
+                class="w-full h-full object-cover"
+              />
+              <span class="hidden text-lg" aria-hidden="true">🐾</span>
+            </div>
+            <div class="flex flex-col leading-none">
+              <span id="brandNameHeader" class="font-serif text-[19px] sm:text-[28px] font-bold tracking-[0.05em] sm:tracking-[0.06em] text-navy group-hover:text-cocoa transition-colors whitespace-nowrap">
+                DULCE PEDIDO
+              </span>
+              <span id="brandSubtitleHeader" class="text-[8px] sm:text-[10px] tracking-[0.2em] sm:tracking-[0.26em] uppercase text-cocoa font-semibold mt-0.5 whitespace-nowrap">
+                PASTELERÍA CASERA
+              </span>
+            </div>
+          </a>
+        </div>
+
+        <!-- Enlaces Desktop -->
+        <nav class="hidden lg:flex items-center gap-5 xl:gap-6 text-[13px] font-medium text-navy/85">
+          <a href="#inicio" class="hover:text-cocoa transition-colors py-2">Inicio</a>
+          <a href="#catalogo" class="hover:text-cocoa transition-colors py-2">Productos</a>
+          <a href="#armar-box" class="hover:text-cocoa transition-colors py-2 font-semibold text-cocoa">Armá tu Box</a>
+          <a href="#calculadora" class="hover:text-cocoa transition-colors py-2">Calculadora</a>
+          <a href="#como-comprar" class="hover:text-cocoa transition-colors py-2">Cómo Comprar</a>
+          <a href="#contacto" class="hover:text-cocoa transition-colors py-2">Contacto</a>
+        </nav>
+
+        <!-- Buscador en Vivo + Carrito con Subtotal -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <div class="hidden md:flex items-center relative">
+            <input
+              id="desktopSearchInput"
+              type="search"
+              placeholder="Buscar cookies, budines..."
+              aria-label="Buscar productos"
+              class="w-40 xl:w-52 pl-9 pr-3 py-2 text-xs bg-cream/70 border border-navy/10 rounded-full text-navy placeholder:text-navy/45 focus:outline-none focus:ring-2 focus:ring-cocoa/30 focus:bg-white transition-all"
+            />
+            <svg class="w-4 h-4 text-navy/50 absolute left-3 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+          </div>
+
+          <button
+            id="mobileSearchToggle"
+            type="button"
+            aria-label="Buscar productos"
+            class="md:hidden p-2.5 rounded-full border border-navy/10 text-navy hover:bg-cream transition-colors"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+            </svg>
+          </button>
+
+          <button
+            id="openCartBtn"
+            type="button"
+            onclick="toggleCartDrawer(true)"
+            aria-label="Abrir carrito de compras"
+            class="flex items-center gap-2.5 bg-cream hover:bg-cream-dark border border-navy/10 rounded-full pl-3.5 pr-4 py-2 transition-all active:scale-95"
+          >
+            <div class="relative flex items-center justify-center">
+              <svg class="w-5 h-5 text-navy" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              <span
+                id="cartBadgeCount"
+                class="absolute -top-2 -right-2.5 min-w-[18px] h-[18px] px-1 rounded-full bg-navy text-white text-[10px] font-bold flex items-center justify-center"
+              >
+                0
+              </span>
+            </div>
+            <span id="cartHeaderTotal" class="text-xs sm:text-sm font-bold text-navy tabular-nums">
+              $0
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Buscador Móvil -->
+      <div id="mobileSearchBar" class="hidden md:hidden pb-3.5">
+        <div class="relative">
+          <input
+            id="mobileSearchInput"
+            type="search"
+            placeholder="Buscar cookies, brownies, budines, tiramisú..."
+            class="w-full pl-10 pr-4 py-2.5 text-sm bg-cream/80 border border-navy/10 rounded-full text-navy placeholder:text-navy/50 focus:outline-none focus:ring-2 focus:ring-cocoa/30 focus:bg-white"
+          />
+          <svg class="w-4 h-4 text-navy/50 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menú Móvil Desplegable -->
+    <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-navy/10 px-4 py-4 shadow-soft">
+      <nav class="flex flex-col space-y-1 text-sm font-medium text-navy">
+        <a href="#inicio" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-cream transition-colors">Inicio</a>
+        <a href="#catalogo" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-cream transition-colors">Productos</a>
+        <a href="#armar-box" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl bg-cream text-cocoa font-semibold hover:bg-cream-dark transition-colors">
+          Armá tu Box x6 ($13.000)
+        </a>
+        <a href="#calculadora" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-cream transition-colors">Calculadora</a>
+        <a href="#como-comprar" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-cream transition-colors">Cómo Comprar</a>
+        <a href="#contacto" onclick="closeMobileMenu()" class="px-3 py-2.5 rounded-xl hover:bg-cream transition-colors">Contacto</a>
+        <div class="pt-2 mt-2 border-t border-navy/10">
+          <a
+            id="mobileMenuInstagram"
+            href="https://instagram.com/dulcepedido.sde"
+            target="_blank"
+            rel="noopener noreferrer"
+            onclick="closeMobileMenu()"
+            class="flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-navy hover:bg-cocoa text-white text-xs font-semibold transition-colors"
+          >
+            <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Seguinos en @dulcepedido.sde</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =================================================================== -->
+    <!-- 3. PORTADA EDITORIAL (HERO ESTILO CAKERY)                           -->
+    <!-- =================================================================== -->
+    <section id="inicio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-10 pb-8">
+      <div class="bg-cream rounded-3xl px-6 py-10 sm:px-12 sm:py-16 lg:px-16 lg:py-20 relative overflow-hidden shadow-card border border-cocoa/10">
+        <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full bg-white/40 blur-2xl pointer-events-none"></div>
+        <div class="absolute -left-20 -bottom-20 w-64 h-64 rounded-full bg-cocoa/10 blur-2xl pointer-events-none"></div>
+
+        <div class="relative z-10 max-w-3xl">
+          <span class="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-cocoa mb-4 bg-white/85 px-3.5 py-1.5 rounded-full border border-cocoa/15">
+            <span aria-hidden="true">🐾</span>
+            Santiago del Estero Capital · Horneado casero a pedido
+          </span>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-[64px] font-semibold text-navy leading-[1.06] tracking-tight">
+            LO CLÁSICO <br class="hidden sm:block" />
+            <span class="text-cocoa italic font-medium">NUNCA FALLA</span>
+          </h1>
+
+          <p class="mt-5 text-sm sm:text-base lg:text-lg text-navy/75 max-w-xl leading-relaxed">
+            Pastelería casera elaborada en pequeñas tandas con chocolate seleccionado, frutas naturales y rellenos generosos. Pedí desde tu casa y disfrutá envío gratis superando los $15.000.
+          </p>
+
+          <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+            <a
+              href="#catalogo"
+              class="inline-flex items-center justify-center gap-2 bg-navy hover:bg-navy-light text-white text-sm font-semibold px-7 py-3.5 rounded-full transition-all shadow-soft active:scale-[0.98]"
+            >
+              Ver catálogo completo
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+
+            <a
+              href="#armar-box"
+              class="inline-flex items-center justify-center gap-2 bg-white hover:bg-navy hover:text-white text-navy border border-navy/20 text-sm font-semibold px-7 py-3.5 rounded-full transition-all active:scale-[0.98]"
+            >
+              <span>Armar mi Box x6</span>
+              <span class="text-[11px] font-bold uppercase tracking-wider bg-cream text-cocoa px-2.5 py-0.5 rounded-full">
+                $13.000
+              </span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 3B. CARRUSEL AUTOMÁTICO DESLIZABLE (AUTO-PLAY 2.8s + PAUSA HOVER)   -->
+    <!-- =================================================================== -->
+    <section class="bg-cream/55 py-12 sm:py-16 border-y border-cocoa/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div class="max-w-xl">
+            <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cocoa mb-1.5">Explorá nuestros favoritos</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy tracking-wide">
+              DESTACADOS DE LA COCINA
+            </h2>
+            <p class="mt-2 text-sm text-navy/70">
+              Se desliza automáticamente · Pasá el mouse o tocá una tarjeta para pausar y elegir.
+            </p>
+          </div>
+
+          <!-- Flechas de Navegación Manual -->
+          <div class="flex items-center gap-2.5 self-start md:self-end">
+            <button
+              type="button"
+              onclick="manualCarouselStep(-1)"
+              aria-label="Tarjeta anterior"
+              class="w-11 h-11 rounded-full bg-white border border-navy/15 text-navy hover:bg-navy hover:text-white flex items-center justify-center shadow-card transition-all active:scale-95"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              onclick="manualCarouselStep(1)"
+              aria-label="Tarjeta siguiente"
+              class="w-11 h-11 rounded-full bg-white border border-navy/15 text-navy hover:bg-navy hover:text-white flex items-center justify-center shadow-card transition-all active:scale-95"
+            >
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Pista Horizontal del Carrusel -->
+        <div
+          id="autoCarousel"
+          class="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-4 [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+        >
+          <!-- Renderizado por JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 4. CATÁLOGO PRINCIPAL EN GRILLA DE 3 COLUMNAS (ESTILO QUMA)         -->
+    <!-- =================================================================== -->
+    <section id="catalogo" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-24">
+      <div class="text-center max-w-2xl mx-auto">
+        <p class="text-xs font-semibold uppercase tracking-[0.22em] text-cocoa mb-2">Menú Artesanal</p>
+        <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy tracking-wide">
+          CATÁLOGO COMPLETO
+        </h2>
+        <p class="mt-3 text-sm sm:text-base text-navy/70">
+          Elegí tus unidades individuales, personalizá tamaño y sabor en nuestros budines, Pasta Frola y Lemon Pie, o armá tu Box Surtida x6.
+        </p>
+      </div>
+
+      <!-- Filtros por Categoría -->
+      <div id="categoryFilters" class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Aviso de búsqueda activa -->
+      <div id="searchStatusBanner" class="hidden mt-6 text-center">
+        <span class="inline-flex items-center gap-2 text-xs font-medium bg-cream text-navy px-4 py-2 rounded-full">
+          <span id="searchStatusText"></span>
+          <button type="button" onclick="clearSearch()" class="underline font-bold text-cocoa hover:text-navy ml-1">Limpiar</button>
+        </span>
+      </div>
+
+      <!-- Grilla 3 Columnas Desktop / 2 Tablet / 1 Móvil -->
+      <div id="catalogGrid" class="mt-10 sm:mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-10">
+        <!-- Generado por JS -->
+      </div>
+
+      <!-- Estado vacío de búsqueda -->
+      <div id="emptyCatalogState" class="hidden text-center py-16 bg-cream/50 rounded-3xl mt-8 border border-navy/10 px-6">
+        <p class="font-serif text-2xl text-navy font-semibold">No encontramos ese producto</p>
+        <p class="text-sm text-navy/65 mt-2">Probá con otra palabra o mirá todas las categorías disponibles.</p>
+        <button
+          type="button"
+          onclick="clearSearch(); setCategory('Todos');"
+          class="mt-5 px-6 py-2.5 rounded-full bg-navy text-white text-xs font-semibold uppercase tracking-wider hover:bg-navy-light transition-colors"
+        >
+          Ver todos los productos
+        </button>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 5. SECCIÓN DEDICADA: ARMADOR INTERACTIVO DE BOX SURTIDA x6          -->
+    <!-- =================================================================== -->
+    <section id="armar-box" class="bg-cream/65 py-16 sm:py-24 border-y border-cocoa/10">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-[0.2em] bg-white text-cocoa border border-cocoa/20 px-3.5 py-1 rounded-full mb-3">
+            Precio Promocional · $13.000
+          </span>
+          <h2 class="font-serif text-3xl sm:text-5xl font-semibold text-navy">
+            ARMÁ TU BOX SURTIDA x6
+          </h2>
+          <p class="mt-3 text-sm sm:text-base text-navy/75">
+            Combiná 6 unidades a tu gusto entre nuestras <strong>Cookies NY (80 g)</strong> y <strong>Brownies (91 g)</strong>.
+            <span class="block mt-1 text-xs sm:text-sm text-cocoa font-semibold">
+              Tip: Sumando solo $2.000 más en cualquier producto (como una cookie o un brownie) alcanzás el ENVÍO GRATIS desde $15.000.
+            </span>
+          </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-soft border border-navy/10">
+          <!-- Barra de Progreso 0/6 -->
+          <div class="pb-5 mb-6 border-b border-navy/10">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+              <div class="flex items-center gap-2.5">
+                <span class="text-sm font-bold text-navy">Tu selección:</span>
+                <span id="boxCounterBadge" class="px-3 py-1 rounded-full bg-cream text-cocoa text-xs font-bold tabular-nums">
+                  0 / 6 unidades
+                </span>
+              </div>
+              <div class="flex items-center gap-4 text-xs">
+                <button type="button" onclick="autoFillPopularBox()" class="font-semibold text-cocoa hover:text-navy underline">
+                  Cargar mix más pedido
+                </button>
+                <button type="button" onclick="resetBoxSelection()" class="font-medium text-navy/55 hover:text-navy">
+                  Reiniciar
+                </button>
+              </div>
+            </div>
+            <div class="w-full h-2.5 bg-cream rounded-full overflow-hidden">
+              <div id="boxProgressBar" class="h-full bg-navy rounded-full transition-all duration-300" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <!-- Grilla de Sabores Elegibles para la Box -->
+          <div id="boxFlavorsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+            <!-- Generado por JS -->
+          </div>
+
+          <!-- Resumen y Botón Agregar Box -->
+          <div class="mt-7 pt-6 border-t border-navy/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="text-center sm:text-left">
+              <p class="text-xs uppercase tracking-wider text-navy/60 font-semibold">Box Surtida x6 (ahorro vs. sueltas)</p>
+              <div class="flex items-baseline justify-center sm:justify-start gap-2.5 mt-0.5">
+                <span class="font-serif text-3xl font-bold text-navy">$13.000</span>
+                <span class="text-xs text-cocoa font-medium">+ $2.000 más = Envío Gratis</span>
+              </div>
+            </div>
+
+            <button
+              id="confirmBoxBtn"
+              type="button"
+              disabled
+              onclick="addCustomBoxToCart()"
+              class="w-full sm:w-auto px-8 py-4 rounded-full text-sm font-bold transition-all disabled:bg-navy/25 disabled:text-white/80 disabled:cursor-not-allowed bg-navy hover:bg-navy-light text-white shadow-soft active:scale-[0.98]"
+            >
+              Elegí 6 sabores para agregar
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 6. CALCULADORA DE CANTIDADES INTERACTIVA                            -->
+    <!-- =================================================================== -->
+    <section id="calculadora" class="py-16 sm:py-24 bg-white">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-cream rounded-3xl p-6 sm:p-10 lg:p-12 border border-cocoa/15 shadow-card">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+
+            <!-- Controles -->
+            <div class="lg:col-span-6">
+              <p class="text-xs font-semibold uppercase tracking-[0.2em] text-cocoa mb-2">Guía práctica</p>
+              <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy leading-tight">
+                ¿CUÁNTO ENCARGO PARA MI MERIENDA O FESTEJO?
+              </h2>
+              <p class="mt-3 text-sm text-navy/75 leading-relaxed">
+                Indicá cuántas personas son y el tipo de reunión para ver nuestra recomendación exacta y sumarla al carrito en un clic.
+              </p>
+
+              <!-- 3 Tipos de Ocasión -->
+              <div class="mt-6">
+                <span class="block text-xs font-bold uppercase tracking-wider text-navy/70 mb-2.5">Tipo de ocasión</span>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                  <button
+                    id="calcBtnMerienda"
+                    type="button"
+                    onclick="setCalcOccasion('merienda')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-navy text-white border border-navy"
+                  >
+                    Merienda / Mate
+                  </button>
+                  <button
+                    id="calcBtnFestejo"
+                    type="button"
+                    onclick="setCalcOccasion('festejo')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-navy/80 border border-navy/15 hover:bg-cream-dark"
+                  >
+                    Festejo / Cumple
+                  </button>
+                  <button
+                    id="calcBtnMesa"
+                    type="button"
+                    onclick="setCalcOccasion('mesa')"
+                    class="py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-navy/80 border border-navy/15 hover:bg-cream-dark"
+                  >
+                    Mesa Abundante
+                  </button>
+                </div>
+              </div>
+
+              <!-- Slider 2 a 30 personas -->
+              <div class="mt-7">
+                <div class="flex items-center justify-between mb-2">
+                  <label for="peopleSlider" class="text-xs font-bold uppercase tracking-wider text-navy/70">
+                    Cantidad de personas
+                  </label>
+                  <span class="inline-flex items-baseline gap-1 bg-white px-3.5 py-1 rounded-full border border-navy/10">
+                    <span id="peopleCountDisplay" class="font-serif text-2xl font-bold text-navy">6</span>
+                    <span class="text-xs font-medium text-cocoa">personas</span>
+                  </span>
+                </div>
+                <input
+                  id="peopleSlider"
+                  type="range"
+                  min="2"
+                  max="30"
+                  value="6"
+                  oninput="updateCalculator()"
+                  class="w-full h-2 bg-white rounded-lg appearance-none cursor-pointer accent-navy"
+                />
+                <div class="flex justify-between text-[11px] text-navy/50 mt-1.5 font-medium">
+                  <span>2 pers.</span>
+                  <span>15 pers.</span>
+                  <span>30 pers.</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Resultado Sugerido -->
+            <div class="lg:col-span-6 bg-white rounded-2xl p-6 sm:p-7 border border-navy/10 shadow-soft">
+              <div class="flex items-center justify-between border-b border-navy/10 pb-3.5 mb-4">
+                <span class="text-xs font-bold uppercase tracking-widest text-cocoa">Combo recomendado</span>
+                <span id="calcFreeShipBadge" class="hidden text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200 px-2.5 py-0.5 rounded-full">
+                  ¡Envío Gratis!
+                </span>
+              </div>
+
+              <ul id="calcRecommendationList" class="space-y-3 text-sm text-navy">
+                <!-- Generado por JS -->
+              </ul>
+
+              <div class="mt-5 pt-4 border-t border-navy/10 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[11px] uppercase tracking-wider text-navy/55 font-semibold">Total estimado</span>
+                  <span id="calcEstimatedTotal" class="font-serif text-3xl font-bold text-navy">$0</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="addCalculatorSuggestion()"
+                  class="bg-navy hover:bg-navy-light text-white text-xs sm:text-sm font-semibold px-5 py-3 rounded-full transition-all shadow-card active:scale-95"
+                >
+                  Agregar combo
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- 7. CÓMO COMPRAR (3 PASOS CLAROS)                                    -->
+    <!-- =================================================================== -->
+    <section id="como-comprar" class="bg-cream/55 py-16 sm:py-20 border-t border-cocoa/10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+          <p class="text-xs font-semibold uppercase tracking-[0.22em] text-cocoa mb-2">Simple y rápido</p>
+          <h2 class="font-serif text-3xl sm:text-4xl font-semibold text-navy">CÓMO COMPRAR</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-navy/10 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-cream text-navy font-serif text-2xl font-bold flex items-center justify-center mb-5">01</div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Elegí tus productos</h3>
+            <p class="text-sm text-navy/70 leading-relaxed">
+              Sumá cookies, brownies, budines personalizados, Pasta Frola, Torta Marquise, Lemon Pie o Tiramisú al carrito. También podés armar tu <strong>Box Surtida x6 a $13.000</strong>.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-navy/10 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-cream text-navy font-serif text-2xl font-bold flex items-center justify-center mb-5">02</div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Enviá tu pedido por WhatsApp</h3>
+            <p class="text-sm text-navy/70 leading-relaxed">
+              Completá tu nombre, si preferís envío o retiro, y forma de pago. Con un clic se arma el mensaje detallado listo para enviarnos.
+            </p>
+          </div>
+
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-navy/10 shadow-card">
+            <div class="w-12 h-12 rounded-2xl bg-cream text-navy font-serif text-2xl font-bold flex items-center justify-center mb-5">03</div>
+            <h3 class="font-serif text-2xl font-semibold text-navy mb-2">Recibí o retirá sin cargo</h3>
+            <p class="text-sm text-navy/70 leading-relaxed">
+              Envíos en <strong>Santiago del Estero Capital a $1.500</strong> (y <strong>GRATIS desde $15.000</strong>), o retiro sin cargo por Barrio Belgrano.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- 8. FOOTER PROFESIONAL DE 4 COLUMNAS (ESTILO DULCE ELENA)            -->
+  <!-- =================================================================== -->
+  <footer id="contacto" class="bg-white border-t border-navy/10 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-navy/10 text-sm">
+
+        <!-- Columna 1: Navegación -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-navy mb-4">Navegación</h4>
+          <ul class="space-y-2.5 text-navy/75">
+            <li><a href="#inicio" class="hover:text-cocoa transition-colors">Inicio</a></li>
+            <li><a href="#catalogo" class="hover:text-cocoa transition-colors">Productos</a></li>
+            <li><a href="#armar-box" class="hover:text-cocoa transition-colors">Armá tu Box x6</a></li>
+            <li><a href="#calculadora" class="hover:text-cocoa transition-colors">Calculadora de Cantidades</a></li>
+            <li><a href="#como-comprar" class="hover:text-cocoa transition-colors">Cómo Comprar</a></li>
+          </ul>
+        </div>
+
+        <!-- Columna 2: Medios de Pago -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-navy mb-4">Medios de Pago</h4>
+          <p class="text-xs text-navy/65 mb-4 leading-relaxed">
+            Abonás de forma simple al confirmar tu pedido o contra entrega.
+          </p>
+          <div class="flex flex-wrap gap-2">
+            <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream border border-navy/10 text-xs font-semibold text-navy">
+              💵 Efectivo
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-cream border border-navy/10 text-xs font-semibold text-navy">
+              🏦 Transferencia
+            </span>
+            <span class="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold text-sky-800">
+              🤝 Mercado Pago
+            </span>
+          </div>
+        </div>
+
+        <!-- Columna 3: Contacto -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-navy mb-4">Contacto</h4>
+          <ul class="space-y-3 text-navy/75">
+            <li class="flex items-start gap-2.5">
+              <span class="text-cocoa">📍</span>
+              <span>Santiago del Estero Capital · Retiro en Barrio Belgrano y envíos a domicilio.</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <span class="text-cocoa">📱</span>
+              <a id="footerWhatsappLink" href="https://wa.me/5493855777403" target="_blank" rel="noopener noreferrer" class="hover:text-cocoa font-semibold transition-colors">
+                385 577-7403
+              </a>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <span class="text-cocoa">🕒</span>
+              <span>Pedidos todos los días · Entregas coordinadas por WhatsApp.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Columna 4: Seguinos -->
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-navy mb-4">Seguinos</h4>
+          <p class="text-xs text-navy/65 mb-4 leading-relaxed">
+            Fotos frescas del horno, promos semanales y nuevos sabores en nuestro Instagram 🐾
+          </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              id="socialInstagram"
+              href="https://instagram.com/dulcepedido.sde"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @dulcepedido.sde"
+              class="inline-flex items-center gap-2.5 px-4 py-2.5 rounded-full bg-navy hover:bg-cocoa text-white text-xs font-semibold transition-all hover:-translate-y-0.5 shadow-card"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+              </svg>
+              <span>@dulcepedido.sde</span>
+            </a>
+            <a
+              id="socialWhatsapp"
+              href="https://wa.me/5493855777403"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="WhatsApp"
+              class="w-10 h-10 rounded-full bg-whatsapp hover:bg-whatsapp-dark text-white flex items-center justify-center transition-all hover:-translate-y-0.5 shadow-card"
+            >
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 005.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.9-9.88 9.9zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-navy/55">
+        <p>&copy; <span id="footerYear">2026</span> <span id="brandNameFooter" class="font-semibold text-navy">DULCE PEDIDO</span> · Pastelería Casera.</p>
+        <p>🐾 Hecho en casa con cariño en Santiago del Estero, Argentina.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =================================================================== -->
+  <!-- 9. CARRITO LATERAL (DRAWER) + ENVÍO GRATIS DESDE $15.000            -->
+  <!-- =================================================================== -->
+  <div id="cartDrawerBackdrop" class="fixed inset-0 z-50 hidden bg-navy/50 backdrop-blur-xs transition-opacity" onclick="toggleCartDrawer(false)"></div>
+
+  <aside
+    id="cartDrawer"
+    aria-label="Carrito de compras"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Header del Carrito -->
+    <div class="px-6 py-5 border-b border-navy/10 flex items-center justify-between bg-cream/50">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-navy leading-none">Tu Pedido</h3>
+        <p class="text-xs text-cocoa mt-1">Revisá tus productos y envialo por WhatsApp</p>
+      </div>
+      <button
+        type="button"
+        onclick="toggleCartDrawer(false)"
+        aria-label="Cerrar carrito"
+        class="p-2 rounded-full hover:bg-cream text-navy/70 hover:text-navy transition-colors"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Barra de Progreso Dinámica para Envío Gratis ($15.000) -->
+    <div class="px-6 py-3.5 bg-cream border-b border-cocoa/15">
+      <div class="flex items-center justify-between text-xs font-semibold mb-1.5 gap-2">
+        <span id="shippingProgressText" class="text-navy">Te faltan $15.000 para tener ENVÍO GRATIS</span>
+        <span id="shippingProgressPct" class="text-cocoa font-bold shrink-0">0%</span>
+      </div>
+      <div class="w-full h-2 bg-white rounded-full overflow-hidden border border-cocoa/10">
+        <div id="shippingProgressBar" class="h-full bg-cocoa rounded-full transition-all duration-300" style="width: 0%;"></div>
+      </div>
+    </div>
+
+    <!-- Contenido Scrolleable -->
+    <div class="flex-1 overflow-y-auto px-6 py-5 space-y-6">
+      <div id="cartItemsContainer" class="space-y-3.5"></div>
+
+      <!-- Carrito Vacío -->
+      <div id="emptyCartBox" class="text-center py-10 px-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-cream flex items-center justify-center text-2xl mb-3">🛍️</div>
+        <p class="font-serif text-2xl font-semibold text-navy">Tu carrito está vacío</p>
+        <p class="text-xs text-navy/60 mt-1.5 max-w-xs mx-auto">
+          Agregá tus cookies, brownies, budines o Tiramisú. Superando $15.000 el envío es gratis.
+        </p>
+        <a
+          href="#armar-box"
+          onclick="toggleCartDrawer(false)"
+          class="inline-block mt-5 px-5 py-2.5 rounded-full bg-navy text-white text-xs font-semibold hover:bg-navy-light transition-colors"
+        >
+          Armar mi Box x6
+        </a>
+      </div>
+
+      <!-- Formulario de Entrega y Datos -->
+      <div id="checkoutFormSection" class="hidden pt-4 border-t border-navy/10 space-y-4">
+        <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-cocoa">Modalidad de entrega</h4>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-navy/15 cursor-pointer hover:bg-cream/50 transition-colors has-[:checked]:border-navy has-[:checked]:bg-cream/70">
+            <input
+              type="radio"
+              name="deliveryMethod"
+              value="envio"
+              checked
+              onchange="updateDeliveryUI()"
+              class="mt-1 accent-navy"
+            />
+            <div class="flex-1 text-xs">
+              <div class="flex items-center justify-between font-bold text-navy">
+                <span>Envío a domicilio (Santiago Capital)</span>
+                <span id="deliveryOptionPrice" class="text-cocoa">$1.500</span>
+              </div>
+              <p class="text-navy/60 mt-0.5">Gratis automáticamente en compras desde $15.000.</p>
+            </div>
+          </label>
+
+          <label class="flex items-start gap-3 p-3.5 rounded-2xl border border-navy/15 cursor-pointer hover:bg-cream/50 transition-colors has-[:checked]:border-navy has-[:checked]:bg-cream/70">
+            <input
+              type="radio"
+              name="deliveryMethod"
+              value="retiro"
+              onchange="updateDeliveryUI()"
+              class="mt-1 accent-navy"
+            />
+            <div class="flex-1 text-xs">
+              <div class="flex items-center justify-between font-bold text-navy">
+                <span>Retiro en Barrio Belgrano</span>
+                <span class="text-emerald-700 font-bold">Gratis</span>
+              </div>
+              <p class="text-navy/60 mt-0.5">Coordinamos horario y dirección exacta por WhatsApp.</p>
+            </div>
+          </label>
+        </div>
+
+        <div class="space-y-3 pt-2">
+          <h4 class="text-xs font-bold uppercase tracking-[0.18em] text-cocoa">Tus datos</h4>
+
+          <div>
+            <label for="customerName" class="block text-xs font-semibold text-navy mb-1">Nombre y apellido *</label>
+            <input
+              id="customerName"
+              type="text"
+              placeholder="Ej: Valentina Gómez"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-navy/15 focus:outline-none focus:ring-2 focus:ring-cocoa/35"
+            />
+          </div>
+
+          <div id="addressFieldWrapper">
+            <label for="customerAddress" class="block text-xs font-semibold text-navy mb-1">Dirección y barrio *</label>
+            <input
+              id="customerAddress"
+              type="text"
+              placeholder="Ej: Av. Belgrano 450, Centro"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-navy/15 focus:outline-none focus:ring-2 focus:ring-cocoa/35"
+            />
+          </div>
+
+          <div>
+            <label for="customerPayment" class="block text-xs font-semibold text-navy mb-1">Forma de pago</label>
+            <select
+              id="customerPayment"
+              class="w-full px-3.5 py-2.5 text-sm rounded-xl border border-navy/15 bg-white focus:outline-none focus:ring-2 focus:ring-cocoa/35"
+            >
+              <option value="Transferencia">Transferencia / Mercado Pago</option>
+              <option value="Efectivo">Efectivo</option>
+            </select>
+          </div>
+
+          <!-- Error inline (sin alert()) -->
+          <p id="checkoutErrorMsg" class="hidden text-xs font-semibold text-red-600 bg-red-50 border border-red-200 rounded-xl px-3.5 py-2.5"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Totales + Botón WhatsApp -->
+    <div id="cartFooter" class="hidden px-6 py-4 bg-cream/70 border-t border-navy/10 space-y-3">
+      <div class="space-y-1 text-xs text-navy/80">
+        <div class="flex justify-between">
+          <span>Subtotal productos</span>
+          <span id="cartSubtotalText" class="font-semibold">$0</span>
+        </div>
+        <div class="flex justify-between">
+          <span>Envío</span>
+          <span id="cartShippingText" class="font-semibold">$1.500</span>
+        </div>
+        <div class="flex justify-between text-base font-bold text-navy pt-1.5 border-t border-navy/10">
+          <span>Total a pagar</span>
+          <span id="cartFinalTotalText" class="font-serif text-2xl">$0</span>
+        </div>
+      </div>
+
+      <button
+        type="button"
+        onclick="sendOrderToWhatsApp()"
+        class="w-full flex items-center justify-center gap-2.5 bg-whatsapp hover:bg-whatsapp-dark text-white font-bold text-sm py-3.5 px-5 rounded-full shadow-soft transition-all active:scale-[0.98]"
+      >
+        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M20.52 3.48A11.86 11.86 0 0012.05 0C5.49 0 .16 5.33.16 11.89c0 2.1.55 4.14 1.59 5.95L0 24l6.33-1.66a11.84 11.84 0 005.72 1.46h.01c6.56 0 11.89-5.33 11.89-11.89 0-3.17-1.24-6.16-3.43-8.43zM12.06 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 01-1.51-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.82 9.82 0 012.89 7c0 5.45-4.44 9.9-9.88 9.9zm5.42-7.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/>
+        </svg>
+        Enviar pedido por WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- =================================================================== -->
+  <!-- 10. BOTÓN FLOTANTE DE INSTAGRAM (FAB)                               -->
+  <!-- =================================================================== -->
+  <a
+    id="floatingInstagramBtn"
+    href="https://instagram.com/dulcepedido.sde"
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Seguinos en Instagram @dulcepedido.sde"
+    class="fixed bottom-5 right-5 z-40 group flex items-center gap-2.5 bg-gradient-to-tr from-[#F58529] via-[#DD2A7B] to-[#8134AF] hover:brightness-110 text-white p-3.5 sm:px-4 sm:py-3.5 rounded-full shadow-xl transition-all hover:scale-105 active:scale-95"
+  >
+    <svg class="w-6 h-6 shrink-0" fill="currentColor" viewBox="0 0 24 24">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+    </svg>
+    <span class="hidden sm:inline text-xs font-bold tracking-wide pr-1">@dulcepedido.sde</span>
+  </a>
+
+  <!-- Toast de Confirmación (reemplaza alert()) -->
+  <div
+    id="toastNotification"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-3 transition-all duration-300 bg-navy text-white text-xs sm:text-sm font-medium px-5 py-3 rounded-full shadow-2xl flex items-center gap-2.5 max-w-[92vw]"
+  >
+    <span class="w-5 h-5 rounded-full bg-whatsapp text-white flex items-center justify-center text-[11px] font-bold shrink-0">✓</span>
+    <span id="toastMessage" class="truncate">Agregado al carrito</span>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- 11. JAVASCRIPT: CONFIGURACIÓN, CATÁLOGO, SELECTORES Y CARRITO       -->
+  <!-- =================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * STORE_CONFIG: EDITÁ AQUÍ TU MARCA, WHATSAPP, PRECIOS DE ENVÍO Y REDES
+     * =========================================================================
+     */
+    const STORE_CONFIG = {
+      brandName: 'DULCE PEDIDO',
+      brandSubtitle: 'PASTELERÍA CASERA',
+      whatsappNumber: '5493855777403',
+      whatsappDisplay: '+54 9 385 577-7403',
+      shippingCost: 1500,
+      freeShippingThreshold: 15000,
+      boxSize: 6,
+      boxPrice: 13000,
+      carouselIntervalMs: 2800,
+      instagramUrl: 'https://instagram.com/dulcepedido.sde'
+    };
+
+    /**
+     * CATÁLOGO DE PRODUCTOS (CON SELECTORES INTEGRADOS Y FOTOS VERIFICADAS)
+     * - Para usar tus fotos reales cuando hornees, reemplazá el link de `image`
+     *   por tu archivo local (ej: 'img/budin-limon.jpg').
+     */
+    const PRODUCTS = [
+      // --- A) COOKIES NY (80 g) ---
+      {
+        id: 'cookie-chips',
+        name: 'Cookie Choco Chips Clásica (80 g)',
+        category: 'Cookies NY',
+        price: 1700,
+        description: 'Galleta gruesa artesanal con azúcar mascabo, bordes crocantes, centro húmedo y abundantes chips de chocolate.',
+        image: 'fotos/cookie-clasica.jpg',
+        featured: true,
+        boxEligible: true
+      },
+      {
+        id: 'cookie-red-velvet',
+        name: 'Cookie Red Velvet & Choco Blanco (80 g)',
+        category: 'Cookies NY',
+        price: 1900,
+        description: 'Masa roja terciopelo suave con toque de cacao y generosos chips de chocolate blanco.',
+        image: 'fotos/cookie-redvelvet.jpg',
+        featured: true,
+        boxEligible: true
+      },
+      {
+        id: 'cookie-limon',
+        name: 'Cookie Limón & Choco Blanco (80 g)',
+        category: 'Cookies NY',
+        price: 1800,
+        description: 'Galleta dorada y fresca con ralladura natural de limón, chips de chocolate blanco y glaseado liviano.',
+        image: 'fotos/cookie-limon.jpg',
+        featured: false,
+        boxEligible: true
+      },
+
+      // --- B) BROWNIES (8x8 cm, ~91 g) ---
+      {
+        id: 'brownie-clasico',
+        name: 'Brownie Clásico Húmedo (91 g)',
+        category: 'Brownies',
+        price: 1800,
+        description: 'Porción cuadrada grande (8×8 cm) de chocolate y cacao amargo con costra craquelada e interior bien húmedo.',
+        image: 'fotos/brownie-clasico.jpg',
+        featured: true,
+        boxEligible: true
+      },
+      {
+        id: 'brownie-bomba',
+        name: 'Brownie Bomba (Dulce de Leche + Oreo)',
+        category: 'Brownies',
+        price: 2400,
+        description: 'Nuestra base húmeda de brownie (8×8 cm) coronada con dulce de leche repostero y trozos de Oreo.',
+        image: 'fotos/brownie-bomba.jpg',
+        featured: true,
+        boxEligible: true
+      },
+      {
+        id: 'brookie',
+        name: 'Brookie (Mitad Brownie, Mitad Cookie)',
+        category: 'Brownies',
+        price: 2500,
+        description: 'Cuadrado bicolor de base fudgy de brownie horneado con capa superior de masa de cookie con chips.',
+        image: 'fotos/brookie.jpg',
+        featured: true,
+        boxEligible: true
+      },
+
+      // --- C) BUDINES CASEROS (CON SELECTOR DE TAMAÑO Y SABOR EN TARJETA) ---
+      {
+        id: 'budin-citrico',
+        name: 'Budín Cítrico Glaseado',
+        category: 'Budines',
+        price: 3300,
+        description: 'Esponjoso budín casero en molde rectangular, preparado con jugo natural de frutas frescas y glaseado.',
+        image: 'fotos/budin-citrico.jpg',
+        featured: true,
+        boxEligible: false,
+        type: 'budin',
+        sizes: [
+          { id: 'mediano', label: 'Mediano (~265 g)', note: 'Molde angosto 21×5 cm · Ideal merienda' },
+          { id: 'grande', label: 'Grande (~530 g)', note: 'Molde ancho 24×11 cm · EL DOBLE de peso' }
+        ],
+        flavors: [
+          { id: 'limon', label: 'Limón Glaseado', prices: { mediano: 3300, grande: 5800 } },
+          { id: 'naranja', label: 'Naranja Glaseado', prices: { mediano: 3300, grande: 5800 } }
+        ]
+      },
+      {
+        id: 'budin-especial',
+        name: 'Budín de Chocolate, Oreo o Nueces',
+        category: 'Budines',
+        price: 3500,
+        description: 'Budín artesanal en molde alargado, súper húmedo y rendidor. Elegí tamaño y tu sabor preferido.',
+        image: 'fotos/budin-oreo.jpg',
+        featured: false,
+        boxEligible: false,
+        type: 'budin',
+        sizes: [
+          { id: 'mediano', label: 'Mediano (~265 g)', note: 'Molde angosto 21×5 cm · Ideal merienda' },
+          { id: 'grande', label: 'Grande (~530 g)', note: 'Molde ancho 24×11 cm · EL DOBLE de peso' }
+        ],
+        flavors: [
+          { id: 'marmolado', label: 'Marmolado / Cacao', prices: { mediano: 3500, grande: 6200 } },
+          { id: 'oreo', label: 'Oreo & Chocolate', prices: { mediano: 3800, grande: 6900 } },
+          { id: 'nueces', label: 'Nueces', prices: { mediano: 4400, grande: 8000 } }
+        ]
+      },
+
+      // --- D) TARTAS Y POSTRES ---
+      {
+        id: 'brownie-entero',
+        name: 'Brownie Entero (22–24 cm)',
+        category: 'Tartas y Postres',
+        price: 16000,
+        description: 'Torta redonda de brownie casero bien húmedo (~820 g) con costra craquelada y chocolate intenso. Ideal para compartir.',
+        image: 'fotos/brownie-entero.jpg',
+        featured: true,
+        boxEligible: false
+      },
+      {
+        id: 'torta-marquise',
+        name: 'Torta Marquise (DDL + Merengue)',
+        category: 'Tartas y Postres',
+        price: 26000,
+        description: 'Base redonda de brownie húmedo coronada con copos de dulce de leche repostero, merengue italiano e hilos de chocolate. Por encargo.',
+        image: 'fotos/marquise.jpg',
+        featured: true,
+        boxEligible: false
+      },
+      {
+        id: 'pasta-frola',
+        name: 'Pasta Frola Artesanal',
+        category: 'Tartas y Postres',
+        price: 2300,
+        description: 'Masa casera tierna con relleno generoso de dulce de membrillo, enrejado artesanal y borde de coco rallado.',
+        image: 'fotos/pasta-frola.jpg',
+        featured: true,
+        boxEligible: false,
+        type: 'variants',
+        variants: [
+          { id: 'chiquita', label: 'Chiquita (~10–11 cm)', note: 'Individual (~141 g) · Ideal merienda', price: 2300 },
+          { id: 'grande', label: 'Grande (26–27 cm)', note: 'Tarta entera · Ideal para compartir', price: 14000 }
+        ]
+      },
+      {
+        id: 'lemon-pie',
+        name: 'Lemon Pie Artesanal',
+        category: 'Tartas y Postres',
+        price: 1800,
+        description: 'Masa sablée crocante, crema suave de limón natural y merengue italiano dorado.',
+        image: 'fotos/lemon-pie.jpg',
+        featured: true,
+        boxEligible: false,
+        type: 'variants',
+        variants: [
+          { id: 'porcion', label: 'Porción (1/8)', note: 'Porción individual fresca', price: 1800 },
+          { id: 'entero', label: 'Entero (26 cm)', note: 'Tarta completa · 8 porciones', price: 13800 }
+        ]
+      },
+      {
+        id: 'tiramisu',
+        name: 'Tiramisú Artesanal Sellado',
+        category: 'Tartas y Postres',
+        price: 14000,
+        description: 'Bandeja hermética sellada (17×13 cm, ~600 g, rinde 2–3 porciones generosas): vainillas en café, crema de queso y cacao amargo.',
+        image: 'fotos/tiramisu.jpg',
+        featured: true,
+        boxEligible: false
+      },
+
+      // --- E) BOXES ---
+      {
+        id: 'box-surtida-x6',
+        name: 'Box Surtida x6 (A elección)',
+        category: 'Boxes',
+        price: 13000,
+        description: 'Combiná 6 unidades entre Cookies NY (80 g) y Brownies (91 g) con precio promocional. Sumá $2.000 más y tenés envío gratis.',
+        image: 'fotos/box-x6.jpg',
+        featured: true,
+        isCustomBox: true,
+        boxEligible: false
+      }
+    ];
+
+    const CATEGORIES = ['Todos', 'Cookies NY', 'Brownies', 'Budines', 'Tartas y Postres', 'Boxes'];
+
+    // =========================================================================
+    // ESTADO GLOBAL
+    // =========================================================================
+    let state = {
+      activeCategory: 'Todos',
+      searchQuery: '',
+      cart: [],
+      boxSelection: {},
+      // Selecciones activas en las tarjetas interactivas (Budines, Pasta Frola y Lemon Pie)
+      cardSelections: {
+        'budin-citrico': { size: 'mediano', flavor: 'limon' },
+        'budin-especial': { size: 'mediano', flavor: 'marmolado' },
+        'pasta-frola': { variant: 'chiquita' },
+        'lemon-pie': { variant: 'porcion' }
+      },
+      calcOccasion: 'merienda',
+      calcRecommendation: [],
+      carouselTimer: null,
+      carouselPaused: false,
+      toastTimer: null
+    };
+
+    // =========================================================================
+    // UTILIDADES
+    // =========================================================================
+    function formatPrice(amount) {
+      return '$' + Number(amount || 0).toLocaleString('es-AR');
+    }
+
+    function getProductImage(productId) {
+      const prod = PRODUCTS.find(p => p.id === productId);
+      return prod ? prod.image : '';
+    }
+
+    function saveCart() {
+      try {
+        localStorage.setItem('dulce_pedido_cart_v1', JSON.stringify(state.cart));
+      } catch (e) {
+        console.warn('No se pudo guardar el carrito:', e);
+      }
+    }
+
+    function loadCart() {
+      try {
+        const raw = localStorage.getItem('dulce_pedido_cart_v1');
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.cart = parsed;
+        }
+      } catch (e) {
+        state.cart = [];
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastNotification');
+      const msgEl = document.getElementById('toastMessage');
+      if (!toast || !msgEl) return;
+
+      msgEl.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-3');
+      toast.classList.add('opacity-100', 'translate-y-0');
+
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-3');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2600);
+    }
+
+    // =========================================================================
+    // CARRUSEL AUTOMÁTICO DESLIZABLE (BUCLE INFINITO SUAVE + PAUSA EN HOVER)
+    // =========================================================================
+    function renderAutoCarousel() {
+      const container = document.getElementById('autoCarousel');
+      if (!container) return;
+
+      const featured = PRODUCTS.filter(p => p.featured);
+      container.innerHTML = featured.map(product => {
+        const isConfigurable = product.type === 'budin' || product.type === 'variants' || product.isCustomBox;
+        const priceLabel = isConfigurable && !product.isCustomBox
+          ? `Desde ${formatPrice(product.price)}`
+          : formatPrice(product.price);
+
+        const actionBtn = product.isCustomBox
+          ? `<a href="#armar-box" class="bg-navy hover:bg-cocoa text-white text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-full transition-all whitespace-nowrap">Armar Box</a>`
+          : isConfigurable
+            ? `<button type="button" onclick="jumpToCategory('${product.category}')" class="bg-navy hover:bg-cocoa text-white text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-full transition-all whitespace-nowrap">Elegir opción</button>`
+            : `<button type="button" onclick="addSimpleToCart('${product.id}', this)" class="bg-navy hover:bg-cocoa text-white text-[10px] font-bold uppercase tracking-wider px-4 py-2.5 rounded-full transition-all whitespace-nowrap">Agregar</button>`;
+
+        return `
+          <article class="snap-start shrink-0 w-[265px] sm:w-[295px] bg-white rounded-3xl p-3.5 shadow-card hover:shadow-soft border border-navy/5 flex flex-col transition-all duration-300 group">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-cream mb-3.5">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <span class="absolute top-2.5 left-2.5 bg-white/90 backdrop-blur-xs text-navy text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                ${product.category}
+              </span>
+            </div>
+
+            <div class="px-1 flex-1 flex flex-col">
+              <h3 class="text-xs sm:text-[13px] font-bold uppercase tracking-[0.06em] text-navy leading-snug">
+                ${product.name}
+              </h3>
+              <p class="mt-1.5 text-xs text-navy/65 line-clamp-2 leading-relaxed flex-1">
+                ${product.description}
+              </p>
+
+              <div class="mt-4 pt-3 border-t border-navy/10 flex items-center justify-between gap-2">
+                <span class="font-serif text-xl sm:text-2xl font-bold text-navy">${priceLabel}</span>
+                ${actionBtn}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function manualCarouselStep(direction) {
+      const container = document.getElementById('autoCarousel');
+      if (!container) return;
+
+      const cardWidth = 310;
+      const maxScroll = container.scrollWidth - container.clientWidth;
+
+      if (direction > 0 && container.scrollLeft >= maxScroll - 12) {
+        container.scrollTo({ left: 0, behavior: 'smooth' });
+      } else if (direction < 0 && container.scrollLeft <= 12) {
+        container.scrollTo({ left: maxScroll, behavior: 'smooth' });
+      } else {
+        container.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+      }
+    }
+
+    function startCarouselAutoplay() {
+      stopCarouselAutoplay();
+      state.carouselTimer = setInterval(() => {
+        if (!state.carouselPaused) {
+          manualCarouselStep(1);
+        }
+      }, STORE_CONFIG.carouselIntervalMs);
+    }
+
+    function stopCarouselAutoplay() {
+      if (state.carouselTimer) {
+        clearInterval(state.carouselTimer);
+        state.carouselTimer = null;
+      }
+    }
+
+    // =========================================================================
+    // CATÁLOGO PRINCIPAL Y SELECTORES INTERACTIVOS EN TARJETA
+    // =========================================================================
+    function renderCategoryFilters() {
+      const container = document.getElementById('categoryFilters');
+      if (!container) return;
+
+      container.innerHTML = CATEGORIES.map(cat => {
+        const active = state.activeCategory === cat;
+        const cls = active
+          ? 'bg-navy text-white border-navy shadow-card'
+          : 'bg-white text-navy/80 border-navy/15 hover:bg-cream hover:border-cocoa/30';
+        return `
+          <button
+            type="button"
+            onclick="setCategory('${cat}')"
+            class="px-4 sm:px-5 py-2 rounded-full text-xs font-semibold border transition-all active:scale-95 ${cls}"
+          >
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function setCategory(category) {
+      state.activeCategory = category;
+      renderCategoryFilters();
+      renderCatalogGrid();
+    }
+
+    function jumpToCategory(category) {
+      setCategory(category);
+      document.getElementById('catalogo')?.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    /** Actualiza el tamaño o sabor de un Budín en su tarjeta y refresca la grilla */
+    function selectBudinOption(productId, field, value) {
+      if (!state.cardSelections[productId]) {
+        state.cardSelections[productId] = {};
+      }
+      state.cardSelections[productId][field] = value;
+      renderCatalogGrid();
+    }
+
+    /** Actualiza la variante de Lemon Pie (Porción vs Entero) */
+    function selectVariantOption(productId, variantId) {
+      state.cardSelections[productId] = { variant: variantId };
+      renderCatalogGrid();
+    }
+
+    /** Agrega el Budín exacto seleccionado al carrito */
+    function addBudinToCart(productId, btnEl) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const sel = state.cardSelections[productId];
+      const sizeObj = product.sizes.find(s => s.id === sel.size) || product.sizes[0];
+      const flavorObj = product.flavors.find(f => f.id === sel.flavor) || product.flavors[0];
+      const finalPrice = flavorObj.prices[sizeObj.id];
+
+      const fullName = `Budín ${sizeObj.label} · ${flavorObj.label}`;
+      const cartKey = `${product.id}-${sizeObj.id}-${flavorObj.id}`;
+
+      addCartEntry({
+        cartKey,
+        productId: product.id,
+        name: fullName,
+        price: finalPrice,
+        image: product.image,
+        isBox: false,
+        flavors: null
+      }, btnEl);
+    }
+
+    /** Agrega la variante exacta de Lemon Pie al carrito */
+    function addVariantToCart(productId, btnEl) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+
+      const sel = state.cardSelections[productId];
+      const varObj = product.variants.find(v => v.id === sel.variant) || product.variants[0];
+
+      const fullName = `${product.name} · ${varObj.label}`;
+      const cartKey = `${product.id}-${varObj.id}`;
+
+      addCartEntry({
+        cartKey,
+        productId: product.id,
+        name: fullName,
+        price: varObj.price,
+        image: product.image,
+        isBox: false,
+        flavors: null
+      }, btnEl);
+    }
+
+    /** Construye el HTML de cada tarjeta según su tipo */
+    function buildProductCardHTML(product) {
+      // 1) Tarjeta Interactiva de BUDÍN (Tamaño + Sabor)
+      if (product.type === 'budin') {
+        const sel = state.cardSelections[product.id];
+        const sizeObj = product.sizes.find(s => s.id === sel.size) || product.sizes[0];
+        const flavorObj = product.flavors.find(f => f.id === sel.flavor) || product.flavors[0];
+        const currentPrice = flavorObj.prices[sizeObj.id];
+
+        return `
+          <article class="bg-white rounded-3xl p-4 border border-navy/10 shadow-card flex flex-col">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-cream mb-4">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-white/90 text-navy text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                ${product.category}
+              </span>
+            </div>
+
+            <div class="flex-1 flex flex-col">
+              <h3 class="text-base font-bold text-navy leading-snug">${product.name}</h3>
+              <p class="mt-1 text-xs text-navy/65 leading-relaxed">${product.description}</p>
+
+              <!-- Paso 1: Tamaño -->
+              <div class="mt-4">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-cocoa mb-1.5">1. Elegí el tamaño</span>
+                <div class="grid grid-cols-2 gap-1.5">
+                  ${product.sizes.map(s => {
+                    const active = s.id === sizeObj.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectBudinOption('${product.id}', 'size', '${s.id}')"
+                        class="px-2.5 py-2 rounded-xl text-[11px] font-semibold border transition-all text-left ${active ? 'bg-navy text-white border-navy' : 'bg-cream/60 text-navy border-navy/10 hover:bg-cream'}"
+                      >
+                        ${s.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <p class="mt-1.5 text-[11px] text-cocoa font-medium">${sizeObj.note}</p>
+              </div>
+
+              <!-- Paso 2: Sabor -->
+              <div class="mt-3.5">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-cocoa mb-1.5">2. Elegí el sabor</span>
+                <div class="flex flex-wrap gap-1.5">
+                  ${product.flavors.map(f => {
+                    const active = f.id === flavorObj.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectBudinOption('${product.id}', 'flavor', '${f.id}')"
+                        class="px-3 py-1.5 rounded-full text-[11px] font-semibold border transition-all ${active ? 'bg-cocoa text-white border-cocoa' : 'bg-white text-navy/80 border-navy/15 hover:bg-cream'}"
+                      >
+                        ${f.label}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+              </div>
+
+              <!-- Precio dinámico + Botón -->
+              <div class="mt-5 pt-3.5 border-t border-navy/10 flex items-center justify-between gap-3">
+                <div>
+                  <span class="block text-[10px] uppercase tracking-wider text-navy/50 font-semibold">${flavorObj.label}</span>
+                  <span class="font-serif text-2xl font-bold text-navy tabular-nums">${formatPrice(currentPrice)}</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="addBudinToCart('${product.id}', this)"
+                  class="bg-navy hover:bg-navy-light text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all active:scale-95"
+                >
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // 2) Tarjeta Interactiva de LEMON PIE (Porción vs Entero)
+      if (product.type === 'variants') {
+        const sel = state.cardSelections[product.id];
+        const varObj = product.variants.find(v => v.id === sel.variant) || product.variants[0];
+
+        return `
+          <article class="bg-white rounded-3xl p-4 border border-navy/10 shadow-card flex flex-col">
+            <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-cream mb-4">
+              <img
+                src="${product.image}"
+                alt="${product.name}"
+                loading="lazy"
+                class="w-full h-full object-cover"
+              />
+              <span class="absolute top-3 left-3 bg-white/90 text-navy text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                ${product.category}
+              </span>
+            </div>
+
+            <div class="flex-1 flex flex-col">
+              <h3 class="text-base font-bold text-navy leading-snug">${product.name}</h3>
+              <p class="mt-1 text-xs text-navy/65 leading-relaxed">${product.description}</p>
+
+              <div class="mt-4">
+                <span class="block text-[10px] font-bold uppercase tracking-wider text-cocoa mb-1.5">Elegí el formato</span>
+                <div class="grid grid-cols-2 gap-2">
+                  ${product.variants.map(v => {
+                    const active = v.id === varObj.id;
+                    return `
+                      <button
+                        type="button"
+                        onclick="selectVariantOption('${product.id}', '${v.id}')"
+                        class="px-3 py-2 rounded-xl text-[11px] font-semibold border transition-all text-left ${active ? 'bg-navy text-white border-navy' : 'bg-cream/60 text-navy border-navy/10 hover:bg-cream'}"
+                      >
+                        <span class="block">${v.label}</span>
+                        <span class="text-[10px] ${active ? 'text-white/80' : 'text-cocoa'}">${formatPrice(v.price)}</span>
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                <p class="mt-1.5 text-[11px] text-cocoa font-medium">${varObj.note}</p>
+              </div>
+
+              <div class="mt-auto pt-4 mt-5 border-t border-navy/10 flex items-center justify-between gap-3">
+                <span class="font-serif text-2xl font-bold text-navy tabular-nums">${formatPrice(varObj.price)}</span>
+                <button
+                  type="button"
+                  onclick="addVariantToCart('${product.id}', this)"
+                  class="bg-navy hover:bg-navy-light text-white text-xs font-semibold px-4 py-2.5 rounded-full transition-all active:scale-95"
+                >
+                  Agregar al carrito
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }
+
+      // 3) Tarjeta Estándar (Cookies, Brownies, Tiramisú, Box x6)
+      const actionBtn = product.isCustomBox
+        ? `<a href="#armar-box" class="bg-navy hover:bg-cocoa text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all">Armar Box x6</a>`
+        : `<button type="button" onclick="addSimpleToCart('${product.id}', this)" class="bg-navy hover:bg-navy-light text-white text-xs font-semibold px-5 py-2.5 rounded-full transition-all active:scale-95">Agregar</button>`;
+
+      return `
+        <article class="bg-white rounded-3xl p-4 border border-navy/10 shadow-card hover:shadow-soft transition-all flex flex-col group">
+          <div class="relative aspect-[4/3] rounded-2xl overflow-hidden bg-cream mb-4">
+            <img
+              src="${product.image}"
+              alt="${product.name}"
+              loading="lazy"
+              class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            />
+            <span class="absolute top-3 left-3 bg-white/90 text-navy text-[10px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full">
+              ${product.category}
+            </span>
+          </div>
+
+          <div class="flex-1 flex flex-col">
+            <h3 class="text-base font-bold text-navy leading-snug">${product.name}</h3>
+            <p class="mt-1.5 text-xs text-navy/65 leading-relaxed flex-1">${product.description}</p>
+
+            <div class="mt-5 pt-3.5 border-t border-navy/10 flex items-center justify-between gap-3">
+              <span class="font-serif text-2xl font-bold text-navy tabular-nums">${formatPrice(product.price)}</span>
+              ${actionBtn}
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderCatalogGrid() {
+      const grid = document.getElementById('catalogGrid');
+      const emptyState = document.getElementById('emptyCatalogState');
+      const searchBanner = document.getElementById('searchStatusBanner');
+      const searchText = document.getElementById('searchStatusText');
+      if (!grid) return;
+
+      const q = state.searchQuery.trim().toLowerCase();
+
+      if (q) {
+        searchBanner.classList.remove('hidden');
+        searchText.textContent = `Resultados para "${state.searchQuery.trim()}"`;
+      } else {
+        searchBanner.classList.add('hidden');
+      }
+
+      const filtered = PRODUCTS.filter(p => {
+        const matchesCat = state.activeCategory === 'Todos' || p.category === state.activeCategory;
+        const matchesSearch = !q
+          || p.name.toLowerCase().includes(q)
+          || p.description.toLowerCase().includes(q)
+          || p.category.toLowerCase().includes(q);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      grid.innerHTML = filtered.map(buildProductCardHTML).join('');
+    }
+
+    function handleSearchInput(val) {
+      state.searchQuery = val;
+      const d = document.getElementById('desktopSearchInput');
+      const m = document.getElementById('mobileSearchInput');
+      if (d && d.value !== val) d.value = val;
+      if (m && m.value !== val) m.value = val;
+      renderCatalogGrid();
+    }
+
+    function clearSearch() {
+      handleSearchInput('');
+    }
+
+    // =========================================================================
+    // ARMADOR INTERACTIVO DE BOX SURTIDA x6 (SECCIÓN DEDICADA)
+    // =========================================================================
+    function getBoxTotalSelected() {
+      return Object.values(state.boxSelection).reduce((acc, qty) => acc + qty, 0);
+    }
+
+    function resetBoxSelection() {
+      state.boxSelection = {};
+      renderBoxBuilder();
+    }
+
+    function autoFillPopularBox() {
+      state.boxSelection = {
+        'cookie-chips': 2,
+        'cookie-red-velvet': 1,
+        'brownie-clasico': 1,
+        'brownie-bomba': 1,
+        'brookie': 1
+      };
+      renderBoxBuilder();
+    }
+
+    function changeBoxFlavorQty(productId, delta) {
+      const total = getBoxTotalSelected();
+      const current = state.boxSelection[productId] || 0;
+
+      if (delta > 0 && total >= STORE_CONFIG.boxSize) {
+        showToast('Ya elegiste las 6 unidades de tu Box');
+        return;
+      }
+
+      const next = Math.max(0, current + delta);
+      if (next === 0) {
+        delete state.boxSelection[productId];
+      } else {
+        state.boxSelection[productId] = next;
+      }
+      renderBoxBuilder();
+    }
+
+    function renderBoxBuilder() {
+      const grid = document.getElementById('boxFlavorsGrid');
+      const badge = document.getElementById('boxCounterBadge');
+      const bar = document.getElementById('boxProgressBar');
+      const btn = document.getElementById('confirmBoxBtn');
+      if (!grid) return;
+
+      const eligible = PRODUCTS.filter(p => p.boxEligible);
+      const total = getBoxTotalSelected();
+      const max = STORE_CONFIG.boxSize;
+      const pct = Math.min(100, Math.round((total / max) * 100));
+
+      if (badge) badge.textContent = `${total} / ${max} unidades`;
+      if (bar) {
+        bar.style.width = `${pct}%`;
+        bar.classList.toggle('bg-emerald-600', total === max);
+        bar.classList.toggle('bg-navy', total < max);
+      }
+      if (btn) {
+        if (total === max) {
+          btn.disabled = false;
+          btn.textContent = `Agregar Box Surtida x6 · ${formatPrice(STORE_CONFIG.boxPrice)}`;
+        } else {
+          btn.disabled = true;
+          const rem = max - total;
+          btn.textContent = `Te falta${rem === 1 ? '' : 'n'} ${rem} unidad${rem === 1 ? '' : 'es'} para completar`;
+        }
+      }
+
+      grid.innerHTML = eligible.map(p => {
+        const qty = state.boxSelection[p.id] || 0;
+        const canAdd = total < max;
+        return `
+          <div class="flex items-center justify-between gap-3 p-3 rounded-2xl border ${qty > 0 ? 'border-cocoa/50 bg-cream/40' : 'border-navy/10 bg-white'} transition-colors">
+            <div class="flex items-center gap-3 min-w-0">
+              <img
+                src="${p.image}"
+                alt="${p.name}"
+                class="w-14 h-14 rounded-xl object-cover bg-cream shrink-0"
+              />
+              <div class="min-w-0">
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-cocoa">${p.category}</span>
+                <h4 class="text-xs sm:text-sm font-bold text-navy truncate">${p.name}</h4>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onclick="changeBoxFlavorQty('${p.id}', -1)"
+                ${qty === 0 ? 'disabled' : ''}
+                aria-label="Restar unidad"
+                class="w-8 h-8 rounded-full border border-navy/20 text-navy flex items-center justify-center font-bold hover:bg-cream disabled:opacity-30 disabled:cursor-not-allowed"
+              >−</button>
+              <span class="w-5 text-center text-sm font-bold text-navy tabular-nums">${qty}</span>
+              <button
+                type="button"
+                onclick="changeBoxFlavorQty('${p.id}', 1)"
+                ${!canAdd ? 'disabled' : ''}
+                aria-label="Sumar unidad"
+                class="w-8 h-8 rounded-full bg-navy text-white flex items-center justify-center font-bold hover:bg-navy-light disabled:opacity-30 disabled:cursor-not-allowed"
+              >+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addCustomBoxToCart() {
+      if (getBoxTotalSelected() !== STORE_CONFIG.boxSize) return;
+      const boxProd = PRODUCTS.find(p => p.isCustomBox);
+      const flavorsList = Object.entries(state.boxSelection).map(([id, qty]) => {
+        const prod = PRODUCTS.find(p => p.id === id);
+        const shortName = prod ? prod.name.replace(/\s*\(\d+\s*g\)/i, '') : id;
+        return `${qty}x ${shortName}`;
+      });
+
+      addCartEntry({
+        cartKey: 'box-' + flavorsList.slice().sort().join('|'),
+        productId: boxProd.id,
+        name: 'Box Surtida x6',
+        price: STORE_CONFIG.boxPrice,
+        image: boxProd.image,
+        isBox: true,
+        flavors: flavorsList
+      });
+
+      resetBoxSelection();
+      toggleCartDrawer(true);
+    }
+
+    // =========================================================================
+    // CARRITO + ENVÍO GRATIS DESDE $15.000 + WHATSAPP
+    // =========================================================================
+    function addSimpleToCart(productId, btnEl) {
+      const product = PRODUCTS.find(p => p.id === productId);
+      if (!product) return;
+      addCartEntry({
+        cartKey: product.id,
+        productId: product.id,
+        name: product.name,
+        price: product.price,
+        image: product.image,
+        isBox: false,
+        flavors: null
+      }, btnEl);
+    }
+
+    function addCartEntry(entry, btnEl) {
+      const existing = state.cart.find(i => i.cartKey === entry.cartKey);
+      if (existing) {
+        existing.quantity += 1;
+      } else {
+        state.cart.push({ ...entry, quantity: 1 });
+      }
+
+      saveCart();
+      renderCartUI();
+      showToast(`Agregaste ${entry.name}`);
+
+      if (btnEl) {
+        const prev = btnEl.innerHTML;
+        btnEl.innerHTML = '✓ Agregado';
+        btnEl.disabled = true;
+        setTimeout(() => {
+          btnEl.innerHTML = prev;
+          btnEl.disabled = false;
+        }, 850);
+      }
+    }
+
+    function updateCartItemQty(cartKey, delta) {
+      const item = state.cart.find(i => i.cartKey === cartKey);
+      if (!item) return;
+      item.quantity += delta;
+      if (item.quantity <= 0) {
+        state.cart = state.cart.filter(i => i.cartKey !== cartKey);
+      }
+      saveCart();
+      renderCartUI();
+    }
+
+    function removeCartItem(cartKey) {
+      state.cart = state.cart.filter(i => i.cartKey !== cartKey);
+      saveCart();
+      renderCartUI();
+    }
+
+    function getCartTotals() {
+      const subtotal = state.cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+      const totalItems = state.cart.reduce((sum, i) => sum + i.quantity, 0);
+      const qualifiesFreeShipping = subtotal >= STORE_CONFIG.freeShippingThreshold;
+
+      const radio = document.querySelector('input[name="deliveryMethod"]:checked');
+      const deliveryMethod = radio ? radio.value : 'envio';
+
+      let shippingCost = 0;
+      if (deliveryMethod === 'envio' && subtotal > 0) {
+        shippingCost = qualifiesFreeShipping ? 0 : STORE_CONFIG.shippingCost;
+      }
+
+      return {
+        subtotal,
+        totalItems,
+        qualifiesFreeShipping,
+        deliveryMethod,
+        shippingCost,
+        finalTotal: subtotal + shippingCost
+      };
+    }
+
+    function updateDeliveryUI() {
+      const radio = document.querySelector('input[name="deliveryMethod"]:checked');
+      const isDelivery = !radio || radio.value === 'envio';
+      document.getElementById('addressFieldWrapper')?.classList.toggle('hidden', !isDelivery);
+      renderCartTotalsOnly();
+    }
+
+    function renderCartTotalsOnly() {
+      const totals = getCartTotals();
+
+      document.getElementById('cartBadgeCount').textContent = totals.totalItems;
+      document.getElementById('cartHeaderTotal').textContent = formatPrice(totals.subtotal);
+
+      const shipText = document.getElementById('shippingProgressText');
+      const shipPct = document.getElementById('shippingProgressPct');
+      const shipBar = document.getElementById('shippingProgressBar');
+
+      if (totals.qualifiesFreeShipping && totals.subtotal > 0) {
+        shipText.innerHTML = '<span class="text-emerald-700 font-bold">¡Genial! Tenés ENVÍO GRATIS</span>';
+        shipPct.textContent = '100%';
+        shipBar.style.width = '100%';
+        shipBar.classList.remove('bg-cocoa');
+        shipBar.classList.add('bg-emerald-600');
+      } else {
+        const missing = Math.max(0, STORE_CONFIG.freeShippingThreshold - totals.subtotal);
+        const pct = Math.min(100, Math.round((totals.subtotal / STORE_CONFIG.freeShippingThreshold) * 100));
+        shipText.textContent = `Te faltan ${formatPrice(missing)} para tener ENVÍO GRATIS`;
+        shipPct.textContent = `${pct}%`;
+        shipBar.style.width = `${pct}%`;
+        shipBar.classList.add('bg-cocoa');
+        shipBar.classList.remove('bg-emerald-600');
+      }
+
+      const deliveryOpt = document.getElementById('deliveryOptionPrice');
+      if (deliveryOpt) {
+        if (totals.qualifiesFreeShipping && totals.subtotal > 0) {
+          deliveryOpt.textContent = 'GRATIS';
+          deliveryOpt.className = 'text-emerald-700 font-bold';
+        } else {
+          deliveryOpt.textContent = formatPrice(STORE_CONFIG.shippingCost);
+          deliveryOpt.className = 'text-cocoa font-bold';
+        }
+      }
+
+      document.getElementById('cartSubtotalText').textContent = formatPrice(totals.subtotal);
+      document.getElementById('cartShippingText').textContent =
+        totals.deliveryMethod === 'retiro'
+          ? 'Retiro sin cargo'
+          : (totals.shippingCost === 0 ? 'GRATIS' : formatPrice(totals.shippingCost));
+      document.getElementById('cartFinalTotalText').textContent = formatPrice(totals.finalTotal);
+    }
+
+    function renderCartUI() {
+      const container = document.getElementById('cartItemsContainer');
+      const emptyBox = document.getElementById('emptyCartBox');
+      const formSection = document.getElementById('checkoutFormSection');
+      const footer = document.getElementById('cartFooter');
+      if (!container) return;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = '';
+        emptyBox.classList.remove('hidden');
+        formSection.classList.add('hidden');
+        footer.classList.add('hidden');
+      } else {
+        emptyBox.classList.add('hidden');
+        formSection.classList.remove('hidden');
+        footer.classList.remove('hidden');
+
+        container.innerHTML = state.cart.map(item => `
+          <div class="flex gap-3.5 p-3.5 rounded-2xl bg-cream/40 border border-navy/10">
+            <img
+              src="${item.image}"
+              alt="${item.name}"
+              class="w-16 h-16 rounded-xl object-cover bg-cream shrink-0"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <h5 class="text-xs sm:text-sm font-bold text-navy leading-snug">${item.name}</h5>
+                <button
+                  type="button"
+                  onclick="removeCartItem('${item.cartKey.replace(/'/g, "\\'")}')"
+                  aria-label="Quitar producto"
+                  class="text-navy/40 hover:text-red-600 transition-colors p-0.5"
+                >
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                  </svg>
+                </button>
+              </div>
+
+              ${item.flavors && item.flavors.length ? `
+                <ul class="mt-1.5 text-[11px] text-cocoa space-y-0.5 bg-white/80 rounded-lg px-2.5 py-1.5 border border-cocoa/10">
+                  ${item.flavors.map(f => `<li>• ${f}</li>`).join('')}
+                </ul>
+              ` : ''}
+
+              <div class="mt-2.5 flex items-center justify-between">
+                <div class="inline-flex items-center gap-2 bg-white rounded-full border border-navy/15 px-1.5 py-0.5">
+                  <button
+                    type="button"
+                    onclick="updateCartItemQty('${item.cartKey.replace(/'/g, "\\'")}', -1)"
+                    class="w-6 h-6 rounded-full hover:bg-cream text-navy font-bold flex items-center justify-center text-xs"
+                  >−</button>
+                  <span class="text-xs font-bold text-navy w-4 text-center tabular-nums">${item.quantity}</span>
+                  <button
+                    type="button"
+                    onclick="updateCartItemQty('${item.cartKey.replace(/'/g, "\\'")}', 1)"
+                    class="w-6 h-6 rounded-full hover:bg-cream text-navy font-bold flex items-center justify-center text-xs"
+                  >+</button>
+                </div>
+                <span class="text-sm font-bold text-navy tabular-nums">${formatPrice(item.price * item.quantity)}</span>
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      renderCartTotalsOnly();
+    }
+
+    function toggleCartDrawer(open) {
+      const drawer = document.getElementById('cartDrawer');
+      const backdrop = document.getElementById('cartDrawerBackdrop');
+      if (!drawer || !backdrop) return;
+
+      if (open) {
+        renderCartUI();
+        backdrop.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+        document.body.classList.add('overflow-hidden');
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+      }
+    }
+
+    function sendOrderToWhatsApp() {
+      const errEl = document.getElementById('checkoutErrorMsg');
+      if (errEl) errEl.classList.add('hidden');
+      if (state.cart.length === 0) return;
+
+      const name = (document.getElementById('customerName')?.value || '').trim();
+      const address = (document.getElementById('customerAddress')?.value || '').trim();
+      const payment = document.getElementById('customerPayment')?.value || 'Transferencia';
+      const totals = getCartTotals();
+
+      if (!name) {
+        errEl.textContent = 'Por favor ingresá tu nombre para agendar el pedido.';
+        errEl.classList.remove('hidden');
+        document.getElementById('customerName')?.focus();
+        return;
+      }
+      if (totals.deliveryMethod === 'envio' && !address) {
+        errEl.textContent = 'Por favor indicanos tu dirección y barrio para el envío.';
+        errEl.classList.remove('hidden');
+        document.getElementById('customerAddress')?.focus();
+        return;
+      }
+
+      const lines = [
+        `Hola *${STORE_CONFIG.brandName}*! 🐾 Quiero realizar el siguiente pedido:`,
+        '',
+        '*DETALLE DEL PEDIDO:*'
+      ];
+
+      state.cart.forEach(item => {
+        lines.push(`▪ ${item.quantity}x ${item.name} — ${formatPrice(item.price * item.quantity)}`);
+        if (item.flavors && item.flavors.length) {
+          lines.push(`   _Sabores:_ ${item.flavors.join(', ')}`);
+        }
+      });
+
+      lines.push('');
+      lines.push(`*Subtotal:* ${formatPrice(totals.subtotal)}`);
+      if (totals.deliveryMethod === 'retiro') {
+        lines.push('*Entrega:* Retiro en Barrio Belgrano (Gratis)');
+      } else {
+        lines.push(`*Envío a domicilio:* ${totals.shippingCost === 0 ? 'GRATIS 🎉' : formatPrice(totals.shippingCost)}`);
+      }
+      lines.push(`*TOTAL: ${formatPrice(totals.finalTotal)}*`);
+      lines.push('');
+      lines.push('*DATOS DEL CLIENTE:*');
+      lines.push(`• Nombre: ${name}`);
+      if (totals.deliveryMethod === 'envio') {
+        lines.push(`• Dirección: ${address}`);
+      }
+      lines.push(`• Forma de pago: ${payment}`);
+
+      const url = `https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+      showToast('Abriendo WhatsApp con tu pedido...');
+    }
+
+    // =========================================================================
+    // CALCULADORA DE CANTIDADES (2 A 30 PERSONAS · 3 OCASIONES)
+    // =========================================================================
+    function setCalcOccasion(type) {
+      state.calcOccasion = type;
+      const map = {
+        merienda: 'calcBtnMerienda',
+        festejo: 'calcBtnFestejo',
+        mesa: 'calcBtnMesa'
+      };
+      Object.entries(map).forEach(([key, id]) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.className = key === type
+          ? 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-navy text-white border border-navy'
+          : 'py-2.5 px-3 rounded-xl text-xs font-bold transition-all bg-white text-navy/80 border border-navy/15 hover:bg-cream-dark';
+      });
+      updateCalculator();
+    }
+
+    function updateCalculator() {
+      const slider = document.getElementById('peopleSlider');
+      const countEl = document.getElementById('peopleCountDisplay');
+      const listEl = document.getElementById('calcRecommendationList');
+      const totalEl = document.getElementById('calcEstimatedTotal');
+      const badgeEl = document.getElementById('calcFreeShipBadge');
+      if (!slider || !listEl) return;
+
+      const people = parseInt(slider.value, 10) || 6;
+      countEl.textContent = people;
+
+      const recs = [];
+      if (state.calcOccasion === 'merienda') {
+        if (people <= 3) {
+          recs.push({ key: 'cookie-chips', name: 'Cookie Choco Chips Clásica (80 g)', qty: 2, price: 1700, image: getProductImage('cookie-chips') });
+          recs.push({ key: 'brownie-clasico', name: 'Brownie Clásico Húmedo (91 g)', qty: 2, price: 1800, image: getProductImage('brownie-clasico') });
+          recs.push({ key: 'budin-citrico-mediano-limon', name: 'Budín Mediano (~265 g) · Limón Glaseado', qty: 1, price: 3300, image: getProductImage('budin-citrico') });
+        } else {
+          const boxes = Math.max(1, Math.floor(people / 6));
+          recs.push({ key: 'box-mix-sugerido', name: 'Box Surtida x6', qty: boxes, price: STORE_CONFIG.boxPrice, image: getProductImage('box-surtida-x6'), isBox: true });
+          if (people >= 5) {
+            recs.push({ key: 'budin-citrico-grande-limon', name: 'Budín Grande (~530 g) · Limón Glaseado', qty: Math.max(1, Math.floor(people / 10)), price: 5800, image: getProductImage('budin-citrico') });
+          }
+          if (people >= 14) {
+            recs.push({ key: 'tiramisu', name: 'Tiramisú Artesanal Sellado', qty: 1, price: 14000, image: getProductImage('tiramisu') });
+          }
+        }
+      } else if (state.calcOccasion === 'festejo') {
+        const boxes = Math.max(1, Math.ceil(people / 6));
+        recs.push({ key: 'box-mix-sugerido', name: 'Box Surtida x6', qty: boxes, price: STORE_CONFIG.boxPrice, image: getProductImage('box-surtida-x6'), isBox: true });
+        recs.push({ key: 'torta-marquise', name: 'Torta Marquise (DDL + Merengue)', qty: Math.max(1, Math.floor(people / 12)), price: 26000, image: getProductImage('torta-marquise') });
+        if (people >= 10) {
+          recs.push({ key: 'lemon-pie-entero', name: 'Lemon Pie Artesanal · Entero (26 cm)', qty: 1, price: 13800, image: getProductImage('lemon-pie') });
+        }
+      } else {
+        // Mesa Dulce Abundante
+        const boxes = Math.max(1, Math.ceil(people / 5));
+        recs.push({ key: 'box-mix-sugerido', name: 'Box Surtida x6', qty: boxes, price: STORE_CONFIG.boxPrice, image: getProductImage('box-surtida-x6'), isBox: true });
+        recs.push({ key: 'torta-marquise', name: 'Torta Marquise (DDL + Merengue)', qty: Math.max(1, Math.floor(people / 10)), price: 26000, image: getProductImage('torta-marquise') });
+        recs.push({ key: 'lemon-pie-entero', name: 'Lemon Pie Artesanal · Entero (26 cm)', qty: Math.max(1, Math.floor(people / 12)), price: 13800, image: getProductImage('lemon-pie') });
+      }
+
+      state.calcRecommendation = recs;
+
+      let total = 0;
+      listEl.innerHTML = recs.map(r => {
+        const sub = r.price * r.qty;
+        total += sub;
+        return `
+          <li class="flex items-center justify-between gap-3 py-1">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <span class="w-6 h-6 rounded-full bg-cream text-cocoa font-bold text-xs flex items-center justify-center shrink-0">${r.qty}</span>
+              <span class="font-medium text-navy truncate">${r.name}</span>
+            </div>
+            <span class="font-bold text-navy/80 tabular-nums shrink-0">${formatPrice(sub)}</span>
+          </li>
+        `;
+      }).join('');
+
+      totalEl.textContent = formatPrice(total);
+      badgeEl.classList.toggle('hidden', total < STORE_CONFIG.freeShippingThreshold);
+    }
+
+    function addCalculatorSuggestion() {
+      if (!state.calcRecommendation.length) return;
+      state.calcRecommendation.forEach(r => {
+        const existing = state.cart.find(i => i.cartKey === r.key);
+        if (existing) {
+          existing.quantity += r.qty;
+        } else {
+          state.cart.push({
+            cartKey: r.key,
+            productId: r.key,
+            name: r.name,
+            price: r.price,
+            image: r.image,
+            quantity: r.qty,
+            isBox: !!r.isBox,
+            flavors: r.isBox
+              ? ['2x Cookie Choco Chips', '1x Cookie Red Velvet', '1x Brownie Clásico', '1x Brownie Bomba', '1x Brookie']
+              : null
+          });
+        }
+      });
+
+      saveCart();
+      renderCartUI();
+      showToast('¡Combo recomendado agregado al carrito!');
+      toggleCartDrawer(true);
+    }
+
+    // =========================================================================
+    // NAVEGACIÓN E INICIALIZACIÓN
+    // =========================================================================
+    function closeMobileMenu() {
+      document.getElementById('mobileMenu')?.classList.add('hidden');
+    }
+
+    function applyConfig() {
+      document.getElementById('brandNameHeader').textContent = STORE_CONFIG.brandName;
+      document.getElementById('brandSubtitleHeader').textContent = STORE_CONFIG.brandSubtitle;
+      document.getElementById('brandNameFooter').textContent = STORE_CONFIG.brandName;
+      document.getElementById('footerYear').textContent = new Date().getFullYear();
+
+      const waUrl = `https://wa.me/${STORE_CONFIG.whatsappNumber}`;
+      const footerWa = document.getElementById('footerWhatsappLink');
+      if (footerWa) {
+        footerWa.href = waUrl;
+        footerWa.textContent = STORE_CONFIG.whatsappDisplay;
+      }
+      ['floatingInstagramBtn', 'mobileMenuInstagram', 'socialInstagram'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = STORE_CONFIG.instagramUrl;
+      });
+      const socialWa = document.getElementById('socialWhatsapp');
+      if (socialWa) socialWa.href = waUrl;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try {
+        applyConfig();
+        loadCart();
+        renderAutoCarousel();
+        renderCategoryFilters();
+        renderCatalogGrid();
+        renderBoxBuilder();
+        renderCartUI();
+        updateCalculator();
+        startCarouselAutoplay();
+
+        // Pausar carrusel al pasar el mouse o tocar
+        const carousel = document.getElementById('autoCarousel');
+        if (carousel) {
+          carousel.addEventListener('mouseenter', () => { state.carouselPaused = true; });
+          carousel.addEventListener('mouseleave', () => { state.carouselPaused = false; });
+          carousel.addEventListener('touchstart', () => { state.carouselPaused = true; }, { passive: true });
+          carousel.addEventListener('touchend', () => {
+            setTimeout(() => { state.carouselPaused = false; }, 2200);
+          }, { passive: true });
+        }
+
+        // Menú móvil y buscadores
+        document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
+          document.getElementById('mobileMenu')?.classList.toggle('hidden');
+        });
+        document.getElementById('mobileSearchToggle')?.addEventListener('click', () => {
+          const bar = document.getElementById('mobileSearchBar');
+          if (!bar) return;
+          bar.classList.toggle('hidden');
+          if (!bar.classList.contains('hidden')) document.getElementById('mobileSearchInput')?.focus();
+        });
+        document.getElementById('desktopSearchInput')?.addEventListener('input', e => handleSearchInput(e.target.value));
+        document.getElementById('mobileSearchInput')?.addEventListener('input', e => handleSearchInput(e.target.value));
+
+        // Tecla Escape
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') {
+            toggleCartDrawer(false);
+            closeMobileMenu();
+          }
+        });
+
+        // Fallback limpio si falta alguna foto local (sin onerror inline ni dominios externos)
+        document.addEventListener('error', e => {
+          const img = e.target;
+          if (!img || img.tagName !== 'IMG') return;
+          if (img.dataset.fallback === 'logo') {
+            img.style.display = 'none';
+            img.nextElementSibling?.classList.remove('hidden');
+          } else {
+            img.style.display = 'none';
+          }
+        }, true);
+
+        // Sombra suave en navbar al scrollear
+        window.addEventListener('scroll', () => {
+          document.getElementById('mainHeader')?.classList.toggle('shadow-soft', window.scrollY > 12);
+        }, { passive: true });
+      } catch (err) {
+        console.error('Error al iniciar la tienda:', err);
+      }
+    });
+  </script>
+</body>
+</html>
